@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Hearth brand tokens – mirrored from the POS app (Frontend/src/styles.css) */
+@theme {
+  --color-milk: #FAF7F2;
+  --color-cream: #FFFDF9;
+  --color-espresso: #5A3825;
+  --color-espresso-dark: #42291D;
+  --color-cocoa: #30251F;
+  --color-taupe: #786A60;
+  --color-oat: #E8DED2;
+  --color-latte: #EFE3D5;
+  --color-caramel: #C08552;
+  --color-leaf: #3D6B39;
+  --color-leaf-bg: #E4EFE0;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-milk text-cocoa font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-espresso);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
