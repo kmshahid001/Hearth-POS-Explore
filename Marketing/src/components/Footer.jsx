@@ -2,7 +2,7 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 import { Logo, APP_URL } from './ui.jsx'
 
 const cols = [
-  { title: 'Product', links: [['Features', '#features'], ['Pricing', '#pricing'], ['Product tour', '#tour'], ['Reports', '#reports'], ['Compare', '#compare'], ['Offline mode', '#offline'], ['Live demo', APP_URL]] },
+  { title: 'Product', links: [['Features', '#features'], ['Product tour', '#tour'], ['Reports', '#reports'], ['Compare', '#compare'], ['Offline mode', '#offline'], ['Live demo', APP_URL]] },
   { title: 'Industries', links: [['Bakery', '#industries'], ['Restaurant', '#industries'], ['Supermarket', '#industries'], ['Online ordering', `${APP_URL}/shop`]] },
   { title: 'Company', links: [['How it works', '#how'], ['FAQ', '#faq'], ['Contact', '#cta'], ['Privacy', '#'], ['Terms', '#']] },
 ]

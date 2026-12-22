@@ -47,8 +47,8 @@ const faqs = [
     a: 'Yes. Each branch has its own stock, counters and staff, and you can transfer stock between branches and compare them side by side in reports.',
   },
   {
-    q: 'Is there a contract or setup fee?',
-    a: 'No setup fee and no long-term contract. Pay monthly or yearly and cancel anytime. Your data can be exported to CSV whenever you like.',
+    q: 'Can I take my data with me?',
+    a: 'Yes. Products, customers, sales and reports can be exported to CSV whenever you like.',
   },
   {
     q: 'Is my data secure?',

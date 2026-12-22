@@ -7,7 +7,6 @@ const links = [
   { href: '#features', label: 'Features' },
   { href: '#tour', label: 'Product tour' },
   { href: '#reports', label: 'Reports' },
-  { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
 ]
 
