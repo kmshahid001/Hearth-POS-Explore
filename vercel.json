@@ -1,7 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "Frontend",
+      "framework": "vite",
+      "rewrites": [
+        { "source": "/((?!assets/|favicon\\.svg|icons\\.svg).*)", "destination": "/index.html" }
+      ]
+    },
+    "marketing": {
+      "root": "Marketing",
+      "framework": "vite"
+    }
+  },
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://billing-q2qs.onrender.com/api/:path*" },
-    { "source": "/((?!assets/|favicon\\.svg).*)", "destination": "/index.html" }
+    { "source": "/app", "destination": { "service": "frontend", "path": "/" } },
+    { "source": "/app/:path*", "destination": { "service": "frontend", "path": "/:path*" } },
+    { "source": "/(.*)", "destination": { "service": "marketing" } }
   ]
 }

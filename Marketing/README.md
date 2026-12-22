@@ -9,11 +9,13 @@ npm run dev       # http://localhost:5174
 npm run build     # static output in dist/
 ```
 
-Set `VITE_APP_URL` to the deployed POS URL so "Sign in" / "Try the live demo" link to the real app
-(defaults to `http://localhost:5173`).
+"Sign in" and "Try the live demo" link to the POS app at `/app` on the same domain
+(`http://localhost:5173/app` in development). Set `VITE_APP_URL` only if the app is hosted elsewhere.
 
 Before launch, replace the placeholders: contact details in
-`src/components/Footer.jsx`, the illustrative stats in `src/components/Industries.jsx`, and hook the
+`src/components/Footer.jsx`, and hook the
 sign-up form in `src/components/Cta.jsx` to a real form service.
 
-Deploy on Vercel as a separate project with **Root Directory = `Marketing`**.
+Deployed with the POS app as one Vercel project using Services (see the root `vercel.json`):
+the marketing site is served at `/`, the POS app at `/app`, and `/api` is proxied to the API on Render.
+Import the repository with the Root Directory left at the repo root.

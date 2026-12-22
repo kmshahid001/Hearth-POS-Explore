@@ -1,6 +1,7 @@
 // Shared building blocks for the marketing page.
-// Point APP_URL at the deployed POS (Vercel) so "Try the demo" opens the real app.
-export const APP_URL = import.meta.env.VITE_APP_URL || 'http://localhost:5173'
+// The POS app lives at /app on the same Vercel project (see the root vercel.json).
+// Set VITE_APP_URL only if the app is hosted somewhere else.
+export const APP_URL = import.meta.env.VITE_APP_URL || (import.meta.env.DEV ? 'http://localhost:5173/app' : '/app')
 
 export function Logo({ light = false }) {
   return (

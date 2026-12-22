@@ -34,7 +34,7 @@ export function OnlineOrdersPage() {
   return (
     <Page>
       <PageHead title="Online, pickup & delivery" sub="Orders from the web shop, phone and delivery platforms">
-        <a className="btn" href="/shop" target="_blank" rel="noreferrer"><ExternalLink /> Open web shop</a>
+        <a className="btn" href={`${import.meta.env.BASE_URL}shop`} target="_blank" rel="noreferrer"><ExternalLink /> Open web shop</a>
       </PageHead>
       <Tabs tabs={[{ id: 'active', label: 'Active' }, { id: 'done', label: 'All' }]} value={tab} onChange={setTab} />
       <div className="card">
