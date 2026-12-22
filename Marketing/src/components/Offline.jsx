@@ -1,10 +1,10 @@
-import { WifiOff, RefreshCw, KeyRound, Clock } from 'lucide-react'
+import { WifiOff, RefreshCw, KeyRound, CloudOff, CheckCircle2 } from 'lucide-react'
+import { photos, Photo } from '../images.jsx'
 
-const stats = [
-  { value: '26', label: 'built-in reports' },
-  { value: '8', label: 'ways to pay on one bill' },
-  { value: '0', label: 'sales lost to Wi-Fi drops' },
-  { value: '1 day', label: 'typical setup time' },
+const queue = [
+  ['#4821', '₹1,240', 'UPI'],
+  ['#4822', '₹385', 'Cash'],
+  ['#4823', '₹2,910', 'Card'],
 ]
 
 export default function Offline() {
@@ -38,21 +38,29 @@ export default function Offline() {
             ))}
           </ul>
         </div>
-        <div>
-          <dl className="grid grid-cols-2 gap-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-cream/15 bg-cream/5 p-6">
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="block font-display text-4xl font-bold text-cream sm:text-5xl">{s.value}</span>
-                  <span className="mt-2 block text-sm text-cream/70">{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-cream/15 bg-cream/5 p-5 text-sm text-cream/80">
-            <Clock className="h-5 w-5 shrink-0 text-caramel" />
-            Shifts, cash floats, drops, payouts and X/Z reports keep every rupee accounted for.
+        <div className="relative">
+          <div className="aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-cream/10">
+            <Photo photo={photos.cashierCounter} sizes="(min-width:1024px) 45vw, 100vw" />
+          </div>
+          <div className="relative -mt-16 ml-auto mr-4 w-[min(20rem,90%)] rounded-2xl bg-cream p-4 text-cocoa shadow-2xl sm:absolute sm:-bottom-8 sm:-left-6 sm:m-0">
+            <div className="flex items-center justify-between text-xs">
+              <span className="flex items-center gap-1.5 font-semibold text-[#8A5A12]">
+                <CloudOff className="h-4 w-4" /> Offline · 3 bills queued
+              </span>
+              <span className="text-taupe">Counter 2</span>
+            </div>
+            <ul className="mt-3 divide-y divide-oat text-sm">
+              {queue.map(([no, amt, pay]) => (
+                <li key={no} className="flex items-center justify-between py-2">
+                  <span className="font-medium">{no}</span>
+                  <span className="text-xs text-taupe">{pay}</span>
+                  <span className="font-semibold tabular-nums">{amt}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 flex items-center gap-1.5 rounded-lg bg-leaf-bg px-2.5 py-1.5 text-xs font-medium text-leaf">
+              <CheckCircle2 className="h-3.5 w-3.5" /> Will sync once, automatically, when back online
+            </p>
           </div>
         </div>
       </div>

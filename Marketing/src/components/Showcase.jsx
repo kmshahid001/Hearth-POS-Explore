@@ -1,5 +1,18 @@
 import { Check, Clock, AlertTriangle, ArrowDownToLine, ArrowUpFromLine, Truck } from 'lucide-react'
 import { SectionHeading } from './ui.jsx'
+import { photos, Photo } from '../images.jsx'
+
+/** A real photo with the product mock overlapping its lower edge. */
+function OverPhoto({ photo, children }) {
+  return (
+    <div className="relative">
+      <div className="aspect-[16/10] overflow-hidden rounded-3xl shadow-xl shadow-cocoa/10">
+        <Photo photo={photo} sizes="(min-width:1024px) 45vw, 100vw" />
+      </div>
+      <div className="relative -mt-20 px-4 sm:-mt-28 sm:px-10">{children}</div>
+    </div>
+  )
+}
 
 /* ---------- small visual mocks for each row ---------- */
 
@@ -134,7 +147,7 @@ const rows = [
       'Receipts by print, SMS or email; reprint any old bill',
       'Shifts with opening float, cash drops, payouts and X/Z reports',
     ],
-    visual: <ShortcutsMock />,
+    visual: <OverPhoto photo={photos.cardAtCounter}><ShortcutsMock /></OverPhoto>,
   },
   {
     eyebrow: 'Kitchen',
@@ -146,7 +159,7 @@ const rows = [
       'Modifiers and allergy notes highlighted for the chef',
       'Ingredients deducted from stock by recipe',
     ],
-    visual: <KitchenMock />,
+    visual: <OverPhoto photo={photos.kitchenLine}><KitchenMock /></OverPhoto>,
   },
   {
     eyebrow: 'Inventory',
@@ -158,7 +171,7 @@ const rows = [
       'Cycle counts, stocktakes and adjustments with reasons',
       'Reorder suggestions based on what actually sells',
     ],
-    visual: <StockMock />,
+    visual: <OverPhoto photo={photos.spiceShelf}><StockMock /></OverPhoto>,
   },
   {
     eyebrow: 'Control',

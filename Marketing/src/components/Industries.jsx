@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CakeSlice, ChefHat, ShoppingCart, Check } from 'lucide-react'
 import { SectionHeading } from './ui.jsx'
+import { photos, Photo } from '../images.jsx'
 
 const industries = [
   {
@@ -22,7 +23,8 @@ const industries = [
       'Product labels with ingredients & dates',
       'Record production: stock in, ingredients out',
     ],
-    stat: { value: '−30%', label: 'less end-of-day waste with production planning' },
+    photo: photos.heroCounter,
+    caption: 'Pre-orders, production and the counter in one place',
   },
   {
     id: 'restaurant',
@@ -43,7 +45,8 @@ const industries = [
       'Kitchen times & table turnover reports',
       'Menu engineering: stars, puzzles & dogs',
     ],
-    stat: { value: '2×', label: 'faster table turns with kitchen display routing' },
+    photo: photos.waiterOrder,
+    caption: 'Orders go from the table to the right kitchen station',
   },
   {
     id: 'supermarket',
@@ -64,7 +67,8 @@ const industries = [
       'Receipt lookup for quick returns',
       'Multiple lanes with per-lane reports',
     ],
-    stat: { value: '<1s', label: 'per scanned item, even on a slow connection' },
+    photo: photos.checkoutScan,
+    caption: 'Scan, weigh and apply every offer automatically',
   },
 ]
 
@@ -101,12 +105,22 @@ export default function Industries() {
           role="tabpanel"
           id={`panel-${current.id}`}
           aria-labelledby={`tab-${current.id}`}
-          className="mt-10 grid gap-10 rounded-3xl border border-oat bg-milk p-8 lg:grid-cols-5 lg:p-12"
+          className="mt-10 grid overflow-hidden rounded-3xl border border-oat bg-milk lg:grid-cols-[1fr_1.2fr]"
         >
-          <div className="lg:col-span-3">
+          <div className="relative min-h-72 lg:min-h-full">
+            <Photo key={current.id} photo={current.photo} sizes="(min-width:1024px) 45vw, 100vw" className="animate-[fade_.5s_ease] object-top" />
+            <div className="absolute inset-0 bg-gradient-to-t from-cocoa/75 via-cocoa/10 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
+              <span className="inline-flex items-center gap-2 rounded-full bg-cream/15 px-3 py-1 text-xs font-semibold backdrop-blur">
+                <current.icon className="h-3.5 w-3.5" /> {current.label}
+              </span>
+              <p className="mt-3 max-w-xs font-display text-xl font-semibold leading-snug">{current.caption}</p>
+            </div>
+          </div>
+          <div className="p-7 sm:p-10">
             <h3 className="font-display text-2xl font-bold text-cocoa sm:text-3xl">{current.title}</h3>
             <p className="mt-4 text-taupe">{current.blurb}</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {current.points.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-sm text-cocoa">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf-bg text-leaf">
@@ -116,12 +130,6 @@ export default function Industries() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="flex flex-col justify-center rounded-2xl bg-espresso p-8 text-cream lg:col-span-2">
-            <current.icon className="h-10 w-10 text-caramel" />
-            <p className="mt-6 font-display text-6xl font-bold">{current.stat.value}</p>
-            <p className="mt-2 text-cream/80">{current.stat.label}</p>
-            <p className="mt-6 text-xs text-cream/50">Illustrative target based on typical outlet workflows.</p>
           </div>
         </div>
       </div>
