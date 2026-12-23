@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { Logo, Button, APP_URL } from './ui.jsx'
+import { Logo, Button } from './ui.jsx'
 
 const links = [
   { href: '#industries', label: 'Industries' },
@@ -37,9 +37,6 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="hidden items-center gap-3 md:flex">
-          <a href={`${APP_URL}/login`} className="text-sm font-semibold text-cocoa hover:text-espresso">
-            Sign in
-          </a>
           <Button href="#cta">Start free trial</Button>
         </div>
         <button
